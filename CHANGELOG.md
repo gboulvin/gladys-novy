@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
 ### Added
 
 - First version of the Novy integration, created from the Gladys JavaScript template.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver, example scenes and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-novy/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-novy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-novy/releases/tag/v1.1.0
