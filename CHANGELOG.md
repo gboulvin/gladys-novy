@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Novy integration, created from the Gladys JavaScript template.
+- Novy cooker hood device: light, fan speed (0 to 4) and timer, sent as RF commands through a local HTTP RF bridge.
+- Scene triggers (speed changed, timer started), scene actions (set speed, set light, start timer) and a dashboard widget.
+- "Test the RF bridge" action, and documentation in English, French, German and Spanish.
+
+### Removed
+
+- The template demo devices, weather driver, example scenes and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-novy/commits/main

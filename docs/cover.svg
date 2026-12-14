@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1f2933"/>
+  <rect x="0" y="400" width="800" height="134" fill="#16202a"/>
+  <!-- hood -->
+  <polygon points="230,150 570,150 650,270 150,270" fill="#e4e7eb"/>
+  <rect x="150" y="270" width="500" height="28" rx="6" fill="#9aa5b1"/>
+  <rect x="365" y="60" width="70" height="90" fill="#cbd2d9"/>
+  <!-- light cones -->
+  <polygon points="250,298 330,298 360,400 200,400" fill="#ffd166" opacity="0.35"/>
+  <polygon points="470,298 550,298 600,400 440,400" fill="#ffd166" opacity="0.35"/>
+  <circle cx="290" cy="290" r="9" fill="#ffd166"/>
+  <circle cx="510" cy="290" r="9" fill="#ffd166"/>
+  <!-- RF waves -->
+  <g fill="none" stroke="#52d0c4" stroke-width="8" stroke-linecap="round">
+    <path d="M690 120 a40 40 0 0 1 0 60"/>
+    <path d="M715 100 a70 70 0 0 1 0 100"/>
+  </g>
+  <circle cx="672" cy="150" r="9" fill="#52d0c4"/>
+  <text x="400" y="480" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff" letter-spacing="8">NOVY</text>
+</svg>
