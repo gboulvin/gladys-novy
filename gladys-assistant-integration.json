@@ -4,175 +4,405 @@
   "name": "Novy",
   "description": {
     "en": "Novy cooker hoods: speed, lighting, timer via RF command",
-    "fr": "Intégration Novy pour Gladys Assistant.",
-    "de": "Novy-Integration für Gladys Assistant.",
-    "es": "Integración de Novy para Gladys Assistant."
+    "fr": "Hottes Novy : vitesse, éclairage et minuterie par commande RF",
+    "de": "Novy-Dunstabzugshauben: Stufe, Licht und Timer per Funk (RF)",
+    "es": "Campanas Novy: velocidad, luz y temporizador por radiofrecuencia"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-novy:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-novy/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Novy hoods use a 433 MHz remote. Set up a local RF bridge that replays the Novy codes and give its URL below.",
+        "fr": "Les hottes Novy utilisent une télécommande 433 MHz. Installez un pont RF local qui rejoue les codes Novy et indiquez son URL ci-dessous.",
+        "de": "Novy-Hauben nutzen eine 433-MHz-Fernbedienung. Richte eine lokale RF-Bridge ein, die die Novy-Codes sendet, und trage unten ihre URL ein.",
+        "es": "Las campanas Novy usan un mando de 433 MHz. Configure un puente RF local que reproduzca los códigos Novy e indique su URL abajo."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/novy_cooker_hood/",
+          "label": {
+            "en": "Home Assistant Novy documentation",
+            "fr": "Documentation Home Assistant Novy",
+            "de": "Home-Assistant-Novy-Dokumentation",
+            "es": "Documentación Novy de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "bridge_url",
+      "type": "string",
+      "label": {
+        "en": "RF bridge URL",
+        "fr": "URL du pont RF",
+        "de": "URL der RF-Bridge",
+        "es": "URL del puente RF"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Local address of the bridge, e.g. http://192.168.1.50. Commands are sent to its /command endpoint.",
+        "fr": "Adresse locale du pont, ex. http://192.168.1.50. Les commandes sont envoyées sur son point /command.",
+        "de": "Lokale Adresse der Bridge, z. B. http://192.168.1.50. Befehle gehen an den Endpunkt /command.",
+        "es": "Dirección local del puente, p. ej. http://192.168.1.50. Los comandos se envían a su punto /command."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. http://192.168.1.50",
+        "fr": "ex. http://192.168.1.50",
+        "de": "z. B. http://192.168.1.50",
+        "es": "p. ej. http://192.168.1.50"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": ""
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_bridge",
+      "label": {
+        "en": "Test the RF bridge",
+        "fr": "Tester le pont RF",
+        "de": "RF-Bridge testen",
+        "es": "Probar el puente RF"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "speed_changed",
+      "label": {
+        "en": "Hood speed changed",
+        "fr": "Vitesse de la hotte modifiée",
+        "de": "Haubenstufe geändert",
+        "es": "Velocidad de la campana cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The fan speed was set from Gladys.",
+        "fr": "La vitesse du ventilateur a été réglée depuis Gladys.",
+        "de": "Die Lüfterstufe wurde über Gladys gesetzt.",
+        "es": "La velocidad del ventilador se ajustó desde Gladys."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Hood",
+            "fr": "Hotte",
+            "de": "Haube",
+            "es": "Campana"
+          }
         },
         {
-          "key": "target",
+          "key": "speed",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Speed",
+            "fr": "Vitesse",
+            "de": "Stufe",
+            "es": "Velocidad"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "0",
+              "label": {
+                "en": "0",
+                "fr": "0",
+                "de": "0",
+                "es": "0"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "en": "1",
+                "fr": "1",
+                "de": "1",
+                "es": "1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "2",
+                "fr": "2",
+                "de": "2",
+                "es": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "3",
+                "fr": "3",
+                "de": "3",
+                "es": "3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "4",
+                "fr": "4",
+                "de": "4",
+                "es": "4"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "speed",
+          "type": "number",
+          "label": {
+            "en": "Speed",
+            "fr": "Vitesse",
+            "de": "Stufe",
+            "es": "Velocidad"
+          }
+        }
+      ]
+    },
+    {
+      "key": "timer_started",
+      "label": {
+        "en": "Hood timer started",
+        "fr": "Minuterie de la hotte lancée",
+        "de": "Haubentimer gestartet",
+        "es": "Temporizador de la campana iniciado"
+      },
+      "description": {
+        "en": "The timer was started from Gladys.",
+        "fr": "La minuterie a été lancée depuis Gladys.",
+        "de": "Der Timer wurde über Gladys gestartet.",
+        "es": "El temporizador se inició desde Gladys."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Hood",
+            "fr": "Hotte",
+            "de": "Haube",
+            "es": "Campana"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "set_speed",
+      "label": {
+        "en": "Set hood speed",
+        "fr": "Régler la vitesse de la hotte",
+        "de": "Haubenstufe setzen",
+        "es": "Ajustar velocidad de la campana"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Set the fan speed, 0 turns the hood off.",
+        "fr": "Règle la vitesse du ventilateur, 0 éteint la hotte.",
+        "de": "Setzt die Lüfterstufe, 0 schaltet die Haube aus.",
+        "es": "Ajusta la velocidad del ventilador, 0 apaga la campana."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
+          "key": "speed",
           "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "label": {
+            "en": "Speed",
+            "fr": "Vitesse",
+            "de": "Stufe",
+            "es": "Velocidad"
+          },
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "en": "0",
+                "fr": "0",
+                "de": "0",
+                "es": "0"
+              }
+            },
+            {
+              "value": "1",
+              "label": {
+                "en": "1",
+                "fr": "1",
+                "de": "1",
+                "es": "1"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "2",
+                "fr": "2",
+                "de": "2",
+                "es": "2"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "3",
+                "fr": "3",
+                "de": "3",
+                "es": "3"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "4",
+                "fr": "4",
+                "de": "4",
+                "es": "4"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "speed",
+          "type": "number",
+          "label": {
+            "en": "Speed set",
+            "fr": "Vitesse réglée",
+            "de": "Gesetzte Stufe",
+            "es": "Velocidad ajustada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_light",
+      "label": {
+        "en": "Set hood light",
+        "fr": "Régler l'éclairage de la hotte",
+        "de": "Haubenlicht setzen",
+        "es": "Ajustar luz de la campana"
+      },
+      "description": {
+        "en": "Turn the hood light on or off.",
+        "fr": "Allume ou éteint l'éclairage de la hotte.",
+        "de": "Schaltet das Haubenlicht ein oder aus.",
+        "es": "Enciende o apaga la luz de la campana."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "An",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "light_on",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Light on",
+            "fr": "Éclairage allumé",
+            "de": "Licht an",
+            "es": "Luz encendida"
+          }
+        }
+      ]
+    },
+    {
+      "key": "start_timer",
+      "label": {
+        "en": "Start hood timer",
+        "fr": "Lancer la minuterie de la hotte",
+        "de": "Haubentimer starten",
+        "es": "Iniciar temporizador de la campana"
+      },
+      "description": {
+        "en": "Send the timer command (delayed switch-off).",
+        "fr": "Envoie la commande minuterie (arrêt différé).",
+        "de": "Sendet den Timer-Befehl (verzögertes Ausschalten).",
+        "es": "Envía el comando de temporizador (apagado diferido)."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "hood_status",
+      "label": {
+        "en": "Novy hood",
+        "fr": "Hotte Novy",
+        "de": "Novy-Haube",
+        "es": "Campana Novy"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Speed and light of the hood, with shortcuts.",
+        "fr": "Vitesse et éclairage de la hotte, avec raccourcis.",
+        "de": "Stufe und Licht der Haube, mit Schnellzugriffen.",
+        "es": "Velocidad y luz de la campana, con accesos directos."
+      },
+      "icon": "wind",
       "action_timeout_seconds": 15
     }
   ]
